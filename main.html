@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feliz Aniversário, Lourdes 🎂</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --cream: #faf8f4;
+        --warm-white: #fffef9;
+        --rose: #c9a89a;
+        --rose-light: #e8d5cf;
+        --rose-pale: #f5ede9;
+        --gold: #b8975a;
+        --gold-light: #d4b87a;
+        --text-dark: #2c2420;
+        --text-mid: #6b5148;
+        --text-light: #a08070;
+        --border: rgba(180, 140, 120, 0.2);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--cream);
+        color: var(--text-dark);
+        overflow-x: hidden;
+      }
+
+      /* ── HERO ── */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 3rem 2rem;
+        position: relative;
+        background: var(--warm-white);
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 60% 50% at 20% 20%,
+            rgba(201, 168, 154, 0.12) 0%,
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 50% 60% at 80% 80%,
+            rgba(184, 151, 90, 0.08) 0%,
+            transparent 70%
+          );
+        pointer-events: none;
+      }
+
+      .hero-ornament {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+        letter-spacing: 0.35em;
+        color: var(--gold);
+        text-transform: uppercase;
+        margin-bottom: 2.5rem;
+        opacity: 0;
+        animation: fadeUp 1s ease 0.2s forwards;
+      }
+
+      .hero-age-ring {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        border: 1px solid var(--rose-light);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2.5rem;
+        position: relative;
+        opacity: 0;
+        animation: fadeUp 1s ease 0.4s forwards;
+      }
+
+      .hero-age-ring::before {
+        content: "";
+        position: absolute;
+        inset: 6px;
+        border-radius: 50%;
+        border: 0.5px solid rgba(201, 168, 154, 0.3);
+      }
+
+      .hero-age-number {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 4rem;
+        font-weight: 300;
+        color: var(--rose);
+        line-height: 1;
+      }
+
+      .hero-age-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.2em;
+        color: var(--text-light);
+        text-transform: uppercase;
+        margin-top: 2px;
+      }
+
+      .hero-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(3.5rem, 10vw, 7rem);
+        font-weight: 300;
+        line-height: 1.05;
+        letter-spacing: -0.01em;
+        color: var(--text-dark);
+        opacity: 0;
+        animation: fadeUp 1s ease 0.6s forwards;
+      }
+
+      .hero-name em {
+        font-style: italic;
+        color: var(--rose);
+      }
+
+      .hero-date {
+        font-size: 0.8rem;
+        letter-spacing: 0.25em;
+        color: var(--text-light);
+        text-transform: uppercase;
+        margin-top: 1.5rem;
+        opacity: 0;
+        animation: fadeUp 1s ease 0.8s forwards;
+      }
+
+      .hero-divider {
+        width: 60px;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--rose),
+          transparent
+        );
+        margin: 2rem auto;
+        opacity: 0;
+        animation: fadeUp 1s ease 1s forwards;
+      }
+
+      .hero-tagline {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+        font-weight: 300;
+        font-style: italic;
+        color: var(--text-mid);
+        max-width: 600px;
+        line-height: 1.7;
+        opacity: 0;
+        animation: fadeUp 1s ease 1.2s forwards;
+      }
+
+      .scroll-hint {
+        position: absolute;
+        bottom: 2.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        opacity: 0;
+        animation: fadeUp 1s ease 2s forwards;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .scroll-hint span {
+        font-size: 0.65rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--text-light);
+      }
+
+      .scroll-hint-line {
+        width: 1px;
+        height: 40px;
+        background: linear-gradient(to bottom, var(--rose-light), transparent);
+        animation: scrollLine 2s ease-in-out infinite;
+      }
+
+      /* ── MESSAGE SECTION ── */
+      .section {
+        padding: 6rem 2rem;
+        max-width: 820px;
+        margin: 0 auto;
+      }
+
+      .section-label {
+        font-size: 0.7rem;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .section-label::after {
+        content: "";
+        flex: 1;
+        height: 0.5px;
+        background: var(--border);
+        max-width: 80px;
+      }
+
+      .message-block {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.5rem, 3vw, 2.2rem);
+        font-weight: 300;
+        line-height: 1.6;
+        color: var(--text-dark);
+      }
+
+      .message-block em {
+        font-style: italic;
+        color: var(--rose);
+      }
+
+      .message-body {
+        margin-top: 2.5rem;
+        font-family: "DM Sans", sans-serif;
+        font-size: 1rem;
+        font-weight: 300;
+        line-height: 1.9;
+        color: var(--text-mid);
+      }
+
+      .message-body p + p {
+        margin-top: 1.25rem;
+      }
+
+      /* ── PHOTO GRID (ALTERADO) ── */
+      .album-section {
+        background: var(--warm-white);
+        padding: 6rem 2rem;
+      }
+      .album-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .album-header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+      .album-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 300;
+        color: var(--text-dark);
+      }
+      .album-title em {
+        font-style: italic;
+        color: var(--rose);
+      }
+      .album-subtitle {
+        margin-top: 0.75rem;
+        font-size: 0.8rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--text-light);
+      }
+
+      .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+      }
+
+      .photo-card {
+        position: relative;
+        background: var(--rose-pale);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        overflow: hidden;
+        cursor: pointer;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        aspect-ratio: 1 / 1; /* Garante que slots vazios sejam quadrados */
+      }
+
+      .photo-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 40px rgba(180, 140, 120, 0.15);
+      }
+
+      .photo-card.tall {
+        grid-row: span 2;
+        aspect-ratio: auto;
+      }
+      .photo-card.wide {
+        grid-column: span 2;
+        aspect-ratio: auto;
+      }
+
+      .photo-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Mantém a proporção sem distorcer */
+        display: none;
+        position: absolute;
+        inset: 0;
+      }
+
+      .photo-card img.loaded {
+        display: block;
+      }
+
+      .photo-slot {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        padding: 1.5rem;
+      }
+
+      .upload-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid var(--rose-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .upload-icon svg {
+        width: 16px;
+        height: 16px;
+        stroke: var(--rose);
+        fill: none;
+        stroke-width: 1.5;
+      }
+
+      .photo-number {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 0.85rem;
+        color: var(--text-light);
+        letter-spacing: 0.1em;
+      }
+
+      .photo-label-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 2rem 1rem 1rem;
+        background: linear-gradient(to top, rgba(44, 36, 32, 0.6), transparent);
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+      }
+
+      .photo-card:hover .photo-label-overlay {
+        opacity: 1;
+      }
+
+      /* ── QUOTE ── */
+      .quote-section {
+        padding: 6rem 2rem;
+        background: var(--rose-pale);
+        text-align: center;
+      }
+
+      .quote-mark {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 5rem;
+        line-height: 0.5;
+        color: var(--rose-light);
+        margin-bottom: 1.5rem;
+      }
+
+      .quote-text {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+        font-weight: 300;
+        font-style: italic;
+        color: var(--text-dark);
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.5;
+      }
+
+      .quote-attr {
+        margin-top: 2rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--text-light);
+      }
+
+      /* ── WISHES ── */
+      .wishes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.5rem;
+        margin-top: 3rem;
+      }
+
+      .wish-card {
+        padding: 2rem 1.75rem;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: var(--warm-white);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .wish-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 2px;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          var(--rose-light),
+          var(--gold-light)
+        );
+      }
+
+      .wish-num {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2.5rem;
+        font-weight: 300;
+        color: var(--rose-light);
+        line-height: 1;
+        margin-bottom: 0.75rem;
+      }
+
+      .wish-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.2rem;
+        font-weight: 400;
+        color: var(--text-dark);
+        margin-bottom: 0.6rem;
+      }
+
+      .wish-body {
+        font-size: 0.88rem;
+        font-weight: 300;
+        color: var(--text-mid);
+        line-height: 1.7;
+      }
+
+      /* ── FOOTER ── */
+      .site-footer {
+        padding: 4rem 2rem;
+        text-align: center;
+        border-top: 1px solid var(--border);
+        background: var(--warm-white);
+      }
+
+      .footer-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2rem;
+        font-weight: 300;
+        font-style: italic;
+        color: var(--rose);
+      }
+
+      .footer-note {
+        margin-top: 0.75rem;
+        font-size: 0.78rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--text-light);
+      }
+
+      .footer-hearts {
+        margin-top: 2rem;
+        font-size: 0.9rem;
+        color: var(--rose-light);
+        letter-spacing: 0.5em;
+      }
+
+      /* ── LIGHTBOX ── */
+      .lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(30, 20, 18, 0.92);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        cursor: pointer;
+      }
+
+      .lightbox.active {
+        display: flex;
+      }
+
+      .lightbox img {
+        max-width: 90vw;
+        max-height: 85vh;
+        object-fit: contain;
+        border-radius: 4px;
+        cursor: default;
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: transparent;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1.2rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+      }
+
+      .lightbox-close:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      /* ── ANIMATIONS ── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes scrollLine {
+        0%,
+        100% {
+          transform: scaleY(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scaleY(0.3);
+          opacity: 0.4;
+        }
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ── CONFETTI CANVAS ── */
+      #confetti-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 999;
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 700px) {
+        .photo-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .photo-card.wide {
+          grid-column: span 1;
+        }
+        .photo-card.tall {
+          grid-row: span 1;
+        }
+        .photo-card.wide .photo-slot {
+          aspect-ratio: 1;
+        }
+        .photo-card.tall .photo-slot {
+          height: auto;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .photo-grid {
+          grid-template-columns: 1fr;
+        }
+        .section {
+          padding: 4rem 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="confetti-canvas"></canvas>
+
+    <section class="hero">
+      <p class="hero-ornament">4 de Junho · 2003 → 2026</p>
+      <div class="hero-age-ring">
+        <span class="hero-age-number">23</span>
+        <span class="hero-age-label">anos</span>
+      </div>
+      <h1 class="hero-name">Lourdes<br /><em>Ndala</em></h1>
+      <p class="hero-date">Feliz Aniversário</p>
+      <div class="hero-divider"></div>
+      <p class="hero-tagline">
+        Uma engenheira que constrói pontes —
+        <em>tanto na vida quanto na profissão.</em>
+      </p>
+      <div class="scroll-hint">
+        <span>Explorar</span>
+        <div class="scroll-hint-line"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">Uma mensagem especial</div>
+      <div class="message-block reveal">
+        Hoje o mundo é um lugar mais bonito porque <em>tu existis.</em> Há 23
+        anos nasceu alguém extraordinária.
+      </div>
+      <div class="message-body reveal">
+        <p>
+          Lourdes, a vida é feita de momentos — e cada momento contigo tem o
+          sabor de algo raro e precioso. Tu carregas a força de quem sabe o que
+          quer, a inteligência de quem constrói o futuro com as próprias mãos, e
+          uma luz que ilumina todos ao teu redor.
+        </p>
+        <p>
+          Engenheira Civil, sonhadora, mulher de garra — tu és a prova de que
+          beleza e brilho não precisam de escolher entre si.
+        </p>
+      </div>
+    </section>
+
+    <section class="quote-section">
+      <div class="quote-mark">"</div>
+      <p class="quote-text reveal">
+        A arquitectura do teu carácter é mais impressionante do que qualquer
+        estrutura que possas construir.
+      </p>
+      <p class="quote-attr">Para Lourdes, no seu dia especial</p>
+    </section>
+
+    <section class="album-section">
+      <div class="album-inner">
+        <div class="album-header reveal">
+          <h2 class="album-title">Álbum <em>de Memórias</em></h2>
+          <p class="album-subtitle">Momentos eternizados</p>
+        </div>
+        <div class="photo-grid" id="photoGrid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">23 razões para sorrir</div>
+      <div class="wishes-grid reveal">
+        <div class="wish-card">
+          <div class="wish-num">01</div>
+          <div class="wish-title">Saúde abundante</div>
+          <div class="wish-body">
+            Que o teu corpo e a tua mente estejam sempre em harmonia, fortes e
+            radiantes.
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-num">02</div>
+          <div class="wish-title">Projetos que realizam</div>
+          <div class="wish-body">
+            Que cada projeto seja mais emocionante que o anterior e que os teus
+            planos ganhem forma.
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-num">03</div>
+          <div class="wish-title">Amor sem medida</div>
+          <div class="wish-body">
+            Que o amor que dás volte sempre a ti multiplicado, em todas as
+            formas e de todas as direções.
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-num">04</div>
+          <div class="wish-title">Conquistas brilhantes</div>
+          <div class="wish-body">
+            Que cada meta alcançada seja o trampolim para a próxima grande
+            aventura da tua vida.
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-num">05</div>
+          <div class="wish-title">Alegria genuína</div>
+          <div class="wish-body">
+            Que rias sempre com a barriga, dances sem motivo e vivas os momentos
+            com toda a intensidade.
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-num">06</div>
+          <div class="wish-title">Futuro luminoso</div>
+          <div class="wish-body">
+            Que os teus 23 anos sejam apenas o começo de uma história
+            extraordinária ainda por contar.
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-num">07</div>
+          <div class="wish-title">Conquistas brilhantes</div>
+          <div class="wish-body">
+            Que cada meta alcançada seja o trampolim para a próxima grande
+            aventura da tua vida.
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-num">08</div>
+          <div class="wish-title">Alegria genuína</div>
+          <div class="wish-body">
+            Que rias sempre com a barriga, dances sem motivo e vivas com
+            intensidade.
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-num">09</div>
+          <div class="wish-title">Futuro luminoso</div>
+          <div class="wish-body">
+            Que os teus 23 anos sejam apenas o começo de uma história
+            extraordinária.
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-num">10</div>
+          <div class="wish-title">Viagens inesquecíveis</div>
+          <div class="wish-body">
+            Que carimbes o passaporte e a alma com novas culturas e paisagens.
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-num">11</div>
+          <div class="wish-title">Amizades de ferro</div>
+          <div class="wish-body">
+            Que tenhas sempre ao teu lado pessoas que vibram com cada uma das
+            tuas vitórias.
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-num">12</div>
+          <div class="wish-title">Sabedoria e Paz</div>
+          <div class="wish-body">
+            Que saibas encontrar calma no caos e clareza em cada decisão
+            importante.
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-num">13</div>
+          <div class="wish-title">Resiliência</div>
+          <div class="wish-body">
+            Que sejas como as estruturas que projetas: flexível ao vento, mas
+            inabalável na base.
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-num">14</div>
+          <div class="wish-title">Pequenos prazeres</div>
+          <div class="wish-body">
+            Que um café quente ou um pôr do sol sejam suficientes para iluminar
+            o teu dia.
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-num">15</div>
+          <div class="wish-title">Criatividade</div>
+          <div class="wish-body">
+            Que a tua mente de engenheira nunca pare de encontrar soluções belas
+            e inovadoras.
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-num">16</div>
+          <div class="wish-title">Autoconfiança</div>
+          <div class="wish-body">
+            Que nunca duvides do tamanho do teu brilho e do impacto que causas
+            no mundo.
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-num">17</div>
+          <div class="wish-title">Sonhos ousados</div>
+          <div class="wish-body">
+            Que o medo nunca seja maior do que a tua vontade de chegar ao topo.
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-num">18</div>
+          <div class="wish-title">Família</div>
+          <div class="wish-body">
+            Que o teu lar seja sempre o teu porto seguro e o lugar onde o amor
+            transborda.
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-num">19</div>
+          <div class="wish-title">Leveza</div>
+          <div class="wish-body">
+            Que a seriedade da profissão nunca roube a criança que ainda vive em
+            ti.
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-num">20</div>
+          <div class="wish-title">Propósito</div>
+          <div class="wish-body">
+            Que sintas orgulho de cada passo da jornada que te trouxe até aqui.
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-num">21</div>
+          <div class="wish-title">Gratidão</div>
+          <div class="wish-body">
+            Que o teu coração saiba reconhecer a beleza das bênçãos diárias.
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-num">22</div>
+          <div class="wish-title">Inspiração</div>
+          <div class="wish-body">
+            Que continues a ser inspiração para outras mulheres na engenharia e
+            na vida.
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-num">23</div>
+          <div class="wish-title">Equilíbrio</div>
+          <div class="wish-body">
+            Que saibas quando acelerar para vencer e quando parar para respirar.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-name reveal">Lourdes Ndala</div>
+      <p class="footer-note">4 de Junho de 2026 · 23 anos de luz</p>
+      <div class="footer-hearts">♡ · · · ♡ · · · ♡</div>
+    </footer>
+
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox-close" id="lightboxClose">✕</button>
+      <img src="" alt="Foto ampliada" id="lightboxImg" />
+    </div>
+
+    <script>
+      // 1. INSIRA OS NOMES DAS SUAS IMAGENS AQUI (Até 15)
+      // Pode usar caminhos locais: "foto1.jpg" ou URLs: "https://site.com/imagem.jpg"
+      const listaImagens = [
+        "img/17.jpg",
+        "img/2.jpg",
+        "img/3.jpg",
+        "img/4.jpg",
+        "img/5.jpg",
+        "img/6.jpg",
+        "img/7.jpg",
+        "img/8.jpg",
+        "img/9.jpg",
+        "img/10.jpg",
+        "img/11.jpg",
+        "img/12.jpg",
+        "img/13.jpg",
+        "img/14.jpg",
+        "img/16.jpeg",
+        // Adicione mais até completar as que deseja mostrar
+      ];
+
+      const layouts = [
+        { cls: "", span: 1 },
+        { cls: "", span: 1 },
+        { cls: "tall", span: 1 },
+        { cls: "", span: 1 },
+        { cls: "wide", span: 1 },
+        { cls: "", span: 1 },
+        { cls: "", span: 1 },
+        { cls: "", span: 1 },
+        { cls: "tall", span: 1 },
+        { cls: "", span: 1 },
+        { cls: "", span: 1 },
+        { cls: "wide", span: 1 },
+        { cls: "", span: 1 },
+        { cls: "", span: 1 },
+        { cls: "", span: 1 },
+      ];
+
+      const grid = document.getElementById("photoGrid");
+
+      layouts.forEach((l, i) => {
+        const card = document.createElement("div");
+        card.className = "photo-card" + (l.cls ? " " + l.cls : "");
+
+        const imgSrc = listaImagens[i];
+        const hasImg = imgSrc !== undefined && imgSrc !== "";
+
+        card.innerHTML = `
+      <div class="photo-slot" id="slot${i}" style="${hasImg ? "display:none" : ""}">
+        <div class="upload-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 16V8m0 0-3 3m3-3 3 3"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+        </div>
+        <span class="photo-number">Foto ${String(i + 1).padStart(2, "0")}</span>
+      </div>
+      <img src="${hasImg ? imgSrc : ""}" alt="Foto ${i + 1}" id="img${i}" class="${hasImg ? "loaded" : ""}">
+      <div class="photo-label-overlay">
+        <span style="color:rgba(255,255,255,0.9);font-size:0.8rem;letter-spacing:0.1em;">Ampliar</span>
+      </div>
+    `;
+
+        if (hasImg) {
+          card.addEventListener("click", () => openLightbox(imgSrc));
+        }
+        grid.appendChild(card);
+      });
+
+      // LIGHTBOX
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxClose = document.getElementById("lightboxClose");
+
+      function openLightbox(src) {
+        lightboxImg.src = src;
+        lightbox.classList.add("active");
+      }
+      lightboxClose.addEventListener("click", () =>
+        lightbox.classList.remove("active"),
+      );
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) lightbox.classList.remove("active");
+      });
+
+      // REVEAL
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.1 },
+      );
+      reveals.forEach((el) => observer.observe(el));
+
+      // CONFETTI
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = [
+        "#c9a89a",
+        "#b8975a",
+        "#e8d5cf",
+        "#d4b87a",
+        "#f5ede9",
+        "#a08070",
+      ];
+      const pieces = Array.from({ length: 80 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        r: Math.random() * 4 + 2,
+        d: Math.random() * 80 + 20,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        tilt: Math.random() * 10 - 10,
+        speed: Math.random() * 1.5 + 0.5,
+        opacity: Math.random() * 0.6 + 0.4,
+        life: 0,
+        maxLife: Math.random() * 300 + 200,
+      }));
+      let angle = 0;
+      let animRunning = true;
+      function drawConfetti() {
+        if (!animRunning) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        angle += 0.008;
+        pieces.forEach((p) => {
+          p.life++;
+          if (p.life > p.maxLife) {
+            p.y = -10;
+            p.life = 0;
+          }
+          p.y += p.speed;
+          p.x += Math.sin(angle + p.d) * 0.6;
+          p.tilt += 0.1;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.tilt * Math.PI) / 180);
+          ctx.globalAlpha = p.opacity;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(0, 0, p.r * 2, p.r * 2);
+          ctx.restore();
+        });
+        requestAnimationFrame(drawConfetti);
+      }
+      drawConfetti();
+      setTimeout(() => {
+        animRunning = false;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }, 6000);
+    </script>
+  </body>
+</html>
